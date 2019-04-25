@@ -1,4 +1,4 @@
-* Javascript
+* [Javascript](https://github.com/zen0822/Interview/wiki/Javascript)
 * Css
 * Html
 * 浏览器

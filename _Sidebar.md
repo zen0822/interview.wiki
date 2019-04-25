@@ -6,10 +6,12 @@
 - [Webpack](https://github.com/zen0822/Interview/wiki/Webpack)
 - [Nodejs](https://github.com/zen0822/Interview/wiki/Nodejs)
 - [浏览器](https://github.com/zen0822/Interview/wiki/浏览器)
+  - [渲染过程](https://github.com/zen0822/Interview/wiki/渲染过程)
 - [算法](https://github.com/zen0822/Interview/wiki/算法)
 - [数据结构](https://github.com/zen0822/Interview/wiki/数据结构)
 - [设计思想](https://github.com/zen0822/Interview/wiki/设计思想)
   - 函数式编程
+  - 常用设计模式
 - [网络安全](https://github.com/zen0822/Interview/wiki/网络安全)
   - 服务端
   - 客户端

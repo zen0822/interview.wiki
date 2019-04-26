@@ -4,7 +4,7 @@
 - [React](https://github.com/zen0822/Interview/wiki/React)
 - Vue
   - [Vue MVVM 核心模块解析](https://github.com/zen0822/Interview/wiki/Vue)
-  - [Vue 设计思想](https://github.com/zen0822/Interview/wiki/Vue 设计思想)
+  - [Vue 设计思想](https://github.com/zen0822/Interview/wiki/Vue-设计思想)
 - [Webpack](https://github.com/zen0822/Interview/wiki/Webpack)
 - [Nodejs](https://github.com/zen0822/Interview/wiki/Nodejs)
 - [浏览器](https://github.com/zen0822/Interview/wiki/浏览器)

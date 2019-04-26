@@ -15,9 +15,9 @@
 - [网络安全](https://github.com/zen0822/Interview/wiki/网络安全)
   - 服务端
   - 客户端
-    - [XSS](https://github.com/zen0822/Interview/wiki/XSS)
-      - 反射型和存储型
-      - get 和 post 方式
-    - CSRF
+  - [XSS](https://github.com/zen0822/Interview/wiki/XSS)
+    - 反射型和存储型
+    - get 和 post 方式
+  - CSRF
 - [其他](https://github.com/zen0822/Interview/wiki/其他)
   - 产品交互和设计

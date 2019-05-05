@@ -4,11 +4,11 @@
 - React
   - [高阶组件](https://github.com/zen0822/Interview/wiki/高阶组件)
 - Vue
-  - [MVVM 核心模块解析](https://github.com/zen0822/Interview/wiki/Vue/MVVM-核心模块解析)
-  - [Vue 设计思想](https://github.com/zen0822/Interview/wiki/Vue/Vue-设计思想)
+  - [MVVM 核心模块解析](https://github.com/zen0822/Interview/wiki/MVVM-核心模块解析)
+  - [Vue 设计思想](https://github.com/zen0822/Interview/wiki/Vue-设计思想)
 - [Webpack](https://github.com/zen0822/Interview/wiki/Webpack)
 - [Nodejs](https://github.com/zen0822/Interview/wiki/Nodejs)
-  - [代理](https://github.com/zen0822/Interview/wiki/Nodejs/代理)
+  - [服务代理](https://github.com/zen0822/Interview/wiki/服务代理)
 - [浏览器](https://github.com/zen0822/Interview/wiki/浏览器)
   - [渲染过程](https://github.com/zen0822/Interview/wiki/渲染过程)
 - [算法](https://github.com/zen0822/Interview/wiki/算法)
@@ -19,7 +19,7 @@
 - [网络安全](https://github.com/zen0822/Interview/wiki/网络安全)
   - 服务端
   - 客户端
-  - [XSS](https://github.com/zen0822/Interview/wiki/网络安全/XSS)
+  - [XSS](https://github.com/zen0822/Interview/wiki/XSS)
     - 反射型和存储型
     - get 和 post 方式
   - CSRF

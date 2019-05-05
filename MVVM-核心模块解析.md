@@ -96,3 +96,65 @@ function defineReactive (obj, key, val) {
     })
 }
 ```
+
+#### 结合 Watcher 模块
+
+```
+// 为Dep.target 赋值
+function pushTarget (Watcher) {
+  Dep.target = Watcher
+}
+
+function popTarget (Watcher) {
+  Dep.target = null
+}
+
+class Watcher () {
+  constructor (vm, expOrFn, cb, options) {
+     //传进来的对象 例如Vue
+     this.vm = vm
+
+     //在 Vue 的 render 中 cb 是更新视图的核心，调用 diff 并更新视图的过程
+     this.cb = cb
+
+     //收集 Deps，用于移除监听
+     this.newDeps = []
+
+     // Dep 依赖的 getter 方法，也就是调用获取这个变量的值
+     this.getter = expOrFn
+
+     //设置Dep.target的值，依赖收集时的watcher对象
+     this.value =this.get()
+  }
+
+  get () {
+    pushTarget(this) // 标记全局变量 Dep.target
+    let value = this.getter.call(vm, vm) // 触发 getter，收集依赖（将观察者加入可观察对象）
+
+    if (this.deep) {
+      traverse(value)
+    }
+
+    popTarget() // 标记全局变量 Dep.target 未 null
+
+    return value
+  }
+
+  // 订阅的 Dep 会 notify 通知 Watcher 更新值和执行回调函数
+  update () {
+    this.run()
+  }
+
+  run () {
+      const value = this.get() // new Value
+
+      // re-collect dep 重复收集依赖，看看新的值是不是观察者来的
+      if (value !== this.value ||
+          isObject(value)) {
+          const oldValue = this.value
+          this.value = value
+          this.cb.call(this.vm, value, oldValue)
+      }
+  }
+}
+```

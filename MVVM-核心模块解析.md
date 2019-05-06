@@ -5,7 +5,7 @@
 
 Vue 实现响应式有三个很重要的类，Observer类，Watcher类，Dep类
 
-#### Dep 是依赖，Watcher 收集 Dep
+> #### Dep 是依赖，Watcher 收集 Dep
 
 * Observer 类主要用于给Vue的数据defineProperty增加getter/setter方法，并且在getter/setter中收集依赖或者通知更新
 * Watcher 类来用于观察数据（或者表达式）变化然后执行回调函数（其中也有收集依赖的过程），主要用于$watch API和指令上

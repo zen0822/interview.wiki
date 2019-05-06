@@ -75,7 +75,15 @@ function defineReactive (obj, key, val) {
             const value = getter ? getter.call(obj) : val
 
             if (Dep.target) {
-                dep.depend() // 等价执行 dep.addSub(Dep.target)，在这里收集
+              dep.depend() // 触发当前依赖 Dep 加入 Dep.target(Watcher.addDep(this))
+              
+              if (childOb) {
+                childOb.dep.depend()
+                
+                if (Array.isArray(value)) {
+                  dependArray(value)
+                }
+              }
             }
 
             return value

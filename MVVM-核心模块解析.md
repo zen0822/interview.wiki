@@ -78,6 +78,8 @@ function defineReactive (obj, key, val) {
               dep.depend() // 触发当前依赖 Dep 加入 Dep.target(Watcher.addDep(this))
               
               if (childOb) {
+                // 子元素变成了可观察者对象，Dep.target 触发变成当前的 Watcher 对象，
+                // 所以需要将当前的 Dep.target 加入到这个可观察者对象
                 childOb.dep.depend()
                 
                 if (Array.isArray(value)) {
@@ -101,6 +103,7 @@ function defineReactive (obj, key, val) {
                 val = newVal
             }
 
+            childOb = !shallow && observe(newVal) // 看看新值是不是可以变成可观察对象的
             dep.notify()
         }
     })
@@ -145,7 +148,7 @@ class Watcher () {
       traverse(value)
     }
 
-    popTarget() // 标记全局变量 Dep.target 未 null
+    popTarget() // 标记全局变量 Dep.target 为 null，将当前的依赖对象回退到上一个状态
 
     return value
   }

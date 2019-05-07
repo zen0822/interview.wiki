@@ -9,6 +9,7 @@
 - [Webpack](https://github.com/zen0822/Interview/wiki/Webpack)
 - [服务端](https://github.com/zen0822/Interview/wiki/服务端)
   - [服务代理](https://github.com/zen0822/Interview/wiki/服务代理)
+  - [缓存机制](https://github.com/zen0822/Interview/wiki/缓存机制)
 - [浏览器](https://github.com/zen0822/Interview/wiki/浏览器)
   - [渲染过程](https://github.com/zen0822/Interview/wiki/渲染过程)
 - [算法](https://github.com/zen0822/Interview/wiki/算法)

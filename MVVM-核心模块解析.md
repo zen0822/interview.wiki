@@ -56,7 +56,7 @@ dep.addSub(new Watcher()) // Watcher订阅了依赖
 
 我们到这里就可以联系到数据响应，我们需要的是数据变化去通知更新，那显然是会在 defineProperty 中的 setter 中去实现了，聪明的你应该想到了，我们可以把每一个数据当成一个 Dep 实例，然后 setter 的时候去 notify 就行了，所以我们可以在 defineProperty 中 new Dep()，通过闭包 setter 就可以取到 Dep 实例了
 
-你都把 Dep 实例放里面了，我怎么让我的 Watcher 实例订阅到这个Dep实例呢，Vue在这里实现了精妙的一笔，从get里面做手脚，在 get 中是可以取到这个 Dep 实例的，所以可以在执行 watch(订阅) 操作的时候，执行获取数值，触发 getter 去收集依赖
+在每一个可观察的对象中 get 中是可以取到这个 Dep 实例的，所以可以在执行 watch(订阅) 操作的时候，执行获取数值，触发 getter 去收集依赖
 
 ```
 function defineReactive (obj, key, val) {

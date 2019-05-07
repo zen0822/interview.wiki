@@ -134,7 +134,14 @@ class Watcher () {
      this.newDeps = []
 
      // Dep 依赖的 getter 方法，也就是调用获取这个变量的值
-     this.getter = expOrFn
+     if (typeof expOrFn === 'function') {
+       this.getter = expOrFn
+     } else {
+       this.getter = parsePath(expOrFn)
+       if (!this.getter) {
+         this.getter = function () {}
+       }
+     }
 
      //设置Dep.target的值，依赖收集时的watcher对象
      this.value =this.get()

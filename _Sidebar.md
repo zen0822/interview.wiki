@@ -3,6 +3,7 @@
 - [Html](https://github.com/zen0822/Interview/wiki/Html)
 - React
   - [高阶组件](https://github.com/zen0822/Interview/wiki/高阶组件)
+  - [（不）受控组件](https://github.com/zen0822/Interview/wiki/（不）受控组件)
 - Vue
   - [MVVM 核心模块解析](https://github.com/zen0822/Interview/wiki/MVVM-核心模块解析)
   - [Vue 设计思想](https://github.com/zen0822/Interview/wiki/Vue-设计思想)

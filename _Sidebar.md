@@ -13,6 +13,7 @@
   - [缓存机制](https://github.com/zen0822/Interview/wiki/缓存机制)
 - [浏览器](https://github.com/zen0822/Interview/wiki/浏览器)
   - [渲染过程](https://github.com/zen0822/Interview/wiki/渲染过程)
+  - [GC](https://github.com/zen0822/Interview/wiki/GC)
 - [算法](https://github.com/zen0822/Interview/wiki/算法)
 - [数据结构](https://github.com/zen0822/Interview/wiki/数据结构)
 - [设计思想](https://github.com/zen0822/Interview/wiki/设计思想)

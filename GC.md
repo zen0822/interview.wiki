@@ -34,3 +34,5 @@ JavaScript 中主要的内存管理概念是***可达性***。
 > 没有被标记的所有对象都被删除。
 
 ![图片：垃圾回收过程](https://zh.javascript.info/article/garbage-collection/garbage-collection-5.png)
+
+[垃圾回收参考](https://zh.javascript.info/garbage-collection#ke-da-xing)

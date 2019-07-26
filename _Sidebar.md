@@ -1,30 +1,30 @@
-- [Javascript](https://github.com/zen0822/Interview/wiki/Javascript)
-- [Css](https://github.com/zen0822/Interview/wiki/Css)
-- [Html](https://github.com/zen0822/Interview/wiki/Html)
+- [Javascript](https://github.com/zen0822/interview/wiki/Javascript)
+- [Css](https://github.com/zen0822/interview/wiki/Css)
+- [Html](https://github.com/zen0822/interview/wiki/Html)
 - React
-  - [高阶组件](https://github.com/zen0822/Interview/wiki/高阶组件)
-  - [（不）受控组件](https://github.com/zen0822/Interview/wiki/（不）受控组件)
+  - [高阶组件](https://github.com/zen0822/interview/wiki/高阶组件)
+  - [（不）受控组件](https://github.com/zen0822/interview/wiki/（不）受控组件)
 - Vue
-  - [MVVM 核心模块解析](https://github.com/zen0822/Interview/wiki/MVVM-核心模块解析)
-  - [Vue 设计思想](https://github.com/zen0822/Interview/wiki/Vue-设计思想)
-- [Webpack](https://github.com/zen0822/Interview/wiki/Webpack)
-- [服务端](https://github.com/zen0822/Interview/wiki/服务端)
-  - [服务代理](https://github.com/zen0822/Interview/wiki/服务代理)
-  - [缓存机制](https://github.com/zen0822/Interview/wiki/缓存机制)
-- [浏览器](https://github.com/zen0822/Interview/wiki/浏览器)
-  - [渲染过程](https://github.com/zen0822/Interview/wiki/渲染过程)
-  - [GC](https://github.com/zen0822/Interview/wiki/GC)
-- [算法](https://github.com/zen0822/Interview/wiki/算法)
-- [数据结构](https://github.com/zen0822/Interview/wiki/数据结构)
-- [设计思想](https://github.com/zen0822/Interview/wiki/设计思想)
+  - [MVVM 核心模块解析](https://github.com/zen0822/interview/wiki/MVVM-核心模块解析)
+  - [Vue 设计思想](https://github.com/zen0822/interview/wiki/Vue-设计思想)
+- [Webpack](https://github.com/zen0822/interview/wiki/Webpack)
+- [服务端](https://github.com/zen0822/interview/wiki/服务端)
+  - [服务代理](https://github.com/zen0822/interview/wiki/服务代理)
+  - [缓存机制](https://github.com/zen0822/interview/wiki/缓存机制)
+- [浏览器](https://github.com/zen0822/interview/wiki/浏览器)
+  - [渲染过程](https://github.com/zen0822/interview/wiki/渲染过程)
+  - [GC](https://github.com/zen0822/interview/wiki/GC)
+- [算法](https://github.com/zen0822/interview/wiki/算法)
+- [数据结构](https://github.com/zen0822/interview/wiki/数据结构)
+- [设计思想](https://github.com/zen0822/interview/wiki/设计思想)
   - 函数式编程
   - 常用设计模式
-- [网络安全](https://github.com/zen0822/Interview/wiki/网络安全)
+- [网络安全](https://github.com/zen0822/interview/wiki/网络安全)
   - 服务端
   - 客户端
-  - [XSS](https://github.com/zen0822/Interview/wiki/XSS)
+  - [XSS](https://github.com/zen0822/interview/wiki/XSS)
     - 反射型和存储型
     - get 和 post 方式
   - CSRF
-- [其他](https://github.com/zen0822/Interview/wiki/其他)
+- [其他](https://github.com/zen0822/interview/wiki/其他)
   - 产品交互和设计

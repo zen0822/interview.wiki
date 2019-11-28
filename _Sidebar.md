@@ -12,7 +12,7 @@
 - [Webpack](https://github.com/zen0822/interview/wiki/Webpack)
 - [Nodejs](https://github.com/zen0822/interview/wiki/Nodejs)
   - [Stream(流)](https://github.com/zen0822/interview/wiki/Nodejs_Stream(流))
-  - [Require 的路径查询](https://github.com/zen0822/interview/wiki/Nodejs_Require-路径查询)
+  - [Require](https://github.com/zen0822/interview/wiki/Nodejs_Require)
 - [服务端](https://github.com/zen0822/interview/wiki/服务端)
   - [服务代理](https://github.com/zen0822/interview/wiki/服务代理)
   - [缓存机制](https://github.com/zen0822/interview/wiki/缓存机制)

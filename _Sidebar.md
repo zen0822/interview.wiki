@@ -11,7 +11,7 @@
   - [Vue 设计思想](https://github.com/zen0822/interview/wiki/Vue_Vue-设计思想)
 - [Webpack](https://github.com/zen0822/interview/wiki/Webpack)
 - [Nodejs](https://github.com/zen0822/interview/wiki/Nodejs)
-  - [文件流](https://github.com/zen0822/interview/wiki/Nodejs_文件流)
+  - [文件流和管道流](https://github.com/zen0822/interview/wiki/Nodejs_文件流和管道流)
   - [路径查询](https://github.com/zen0822/interview/wiki/Nodejs_路径查询)
 - [服务端](https://github.com/zen0822/interview/wiki/服务端)
   - [服务代理](https://github.com/zen0822/interview/wiki/服务代理)

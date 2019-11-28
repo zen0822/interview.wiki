@@ -139,6 +139,60 @@ function tryPackage(requestPath, exts) {
 
 ### 总结分析规则
 
-+ 如果 X 是内置模块（比如 require('http'）) 
-  + 返回该模块。
-  + 不再继续执行。 
+按顺序判断
+
+#### 如果 X 是内置模块（比如 require('http'）) 
+
+1. 返回该模块。
+2. 不再继续执行。 
+
+#### 如果 X 以 "./" 或者 "/" 或者 "../" 开头 
+
+1. 根据 X 所在的父模块，确定 X 的绝对路径。 
+2. 将 X 当成文件，依次查找下面文件，只要其中有一个存在，就返回该文件，不再继续执行。 
+
++ X
++ X.js
++ X.json
++ X.node
+
+3. 将 X 当成目录，依次查找下面文件，只要其中有一个存在，就返回该文件，不再继续执行。 
+
++ X/package.json（main字段）
++ X/index.js
++ X/index.json
++ X/index.node
+
+#### 如果 X 不带路径 
+
+1. 根据 X 所在的父模块，确定 X 可能的安装目录。 
+2. 依次在每个目录中，将 X 当成文件名或目录名加载。 
+
+#### 抛出错误 "not found"
+
+### 例子
+
+当前脚本文件 /home/ry/projects/foo.js 执行了 require('bar') ，这属于上面的第三种情况。Node 内部运行过程如下。
+
+1. 首先，确定 x 的绝对路径可能是下面这些位置，依次搜索每一个目录。
+
++ /home/ry/projects/node_modules/bar
++ /home/ry/node_modules/bar
++ /home/node_modules/bar
++ /node_modules/bar
+
+2. 搜索时，Node 先将 bar 当成文件名，依次尝试加载下面这些文件，只要有一个成功就返回。
+
++ bar
++ bar.js
++ bar.json
++ bar.node
+
+3. 如果都不成功，说明 bar 可能是目录名，于是依次尝试加载下面这些文件。
+
++ bar/package.json（main字段）
++ bar/index.js
++ bar/index.json
++ bar/index.node
+
+4. 如果在所有目录中，都无法找到 bar 对应的文件或目录，就抛出一个错误。

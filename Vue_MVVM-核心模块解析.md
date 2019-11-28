@@ -1,5 +1,5 @@
 ## 图解
-![](https://cdn.seosiwei.com/pZNbZyppBmrQWzNBHJwFkxh3pi6KfCWQ.png?imageslim)
+![](https://github.com/zen0822/interview/blob/master/static/img/2019112801.png)
 
 ### 观察者模式（Observer, Watcher, Dep)
 

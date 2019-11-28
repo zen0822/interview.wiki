@@ -21,6 +21,8 @@
   - [GC](https://github.com/zen0822/interview/wiki/浏览器_GC)
 - [算法](https://github.com/zen0822/interview/wiki/算法)
   - [shuffle 洗牌算法](https://github.com/zen0822/interview/wiki/算法_shuffle-洗牌算法)
+  - [深度优先搜索算法（Depth-First-Search）](https://github.com/zen0822/interview/wiki/算法_深度优先搜索算法（Depth-First-Search）)
+  - [广度优先搜索算法（Breadth-First-Search）](https://github.com/zen0822/interview/wiki/算法_广度优先搜索算法（Breadth-First-Search）)
 - [数据结构](https://github.com/zen0822/interview/wiki/数据结构)
 - [设计思想](https://github.com/zen0822/interview/wiki/设计思想)
   - 函数式编程

@@ -36,7 +36,8 @@ Local<String> MainSource(Environment* env) {
       env->isolate(),
       reinterpret_cast<const char*>(internal_bootstrap_node_native),
       NewStringType::kNormal,
-      sizeof(internal_bootstrap_node_native)).ToLocalChecked();
+      sizeof(internal_bootstrap_node_native)
+  ).ToLocalChecked();
 }
 ```
 
@@ -174,25 +175,25 @@ function tryPackage(requestPath, exts) {
 
 当前脚本文件 /home/ry/projects/foo.js 执行了 require('bar') ，这属于上面的第三种情况。Node 内部运行过程如下。
 
-1. 首先，确定 x 的绝对路径可能是下面这些位置，依次搜索每一个目录。
+#### 首先，确定 x 的绝对路径可能是下面这些位置，依次搜索每一个目录。
 
 + /home/ry/projects/node_modules/bar
 + /home/ry/node_modules/bar
 + /home/node_modules/bar
 + /node_modules/bar
 
-2. 搜索时，Node 先将 bar 当成文件名，依次尝试加载下面这些文件，只要有一个成功就返回。
+#### 搜索时，Node 先将 bar 当成文件名，依次尝试加载下面这些文件，只要有一个成功就返回。
 
-+ bar
-+ bar.js
-+ bar.json
-+ bar.node
+1. bar
+2. bar.js
+3. bar.json
+4. bar.node
 
-3. 如果都不成功，说明 bar 可能是目录名，于是依次尝试加载下面这些文件。
+#### 如果都不成功，说明 bar 可能是目录名，于是依次尝试加载下面这些文件。
 
-+ bar/package.json（main字段）
-+ bar/index.js
-+ bar/index.json
-+ bar/index.node
+1. bar/package.json（main字段）
+2. bar/index.js
+3. bar/index.json
+4. bar/index.node
 
-4. 如果在所有目录中，都无法找到 bar 对应的文件或目录，就抛出一个错误。
+#### 如果在所有目录中，都无法找到 bar 对应的文件或目录，就抛出一个错误。

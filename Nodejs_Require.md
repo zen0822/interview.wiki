@@ -203,7 +203,7 @@ function tryPackage(requestPath, exts) {
 
 #### 如果在所有目录中，都无法找到 bar 对应的文件或目录，就抛出一个错误。
 
-## 执行模块
+## 包装模块
 
 在取得了模块的完整路径后，便该是执行模块了，我们以执行 .js 后缀的 JavaScript 模块为例。首先 Node.js 会通过 fs.readFileSync 方法，以 UTF-8 的格式，将 JavaScript 代码以字符串的形式读出，传递给内部方法 module._compile，在这个内部方法里，则会调用 NativeModule.wrap 方法，将我们的模块代码包裹在一个函数中：
 
@@ -224,3 +224,28 @@ NativeModule.wrapper = [
 所以，这便解答了我们之前提出的，在 global 对象下取不到它们的问题，因为它们是以包裹在外的函数的参数的形式传递进来的。所以顺便提一句，我们平常在文件的顶上写的 use strict ，其实最终声明的并不是 script-level 的严格模式，而都是 function-level 的严格模式。
 
 > 其中 NativeModule 对象为 Node.js 在当前的函数体的局部作用域内，实现的一个最小可用的模块加载器，具有缓存等基本功能。
+
+最后一步， Node.js 会使用 vm.runInThisContext 执行这个拼接完毕的字符串，取得一个 JavaScript 函数，最后带着对应的对象参数执行它们，并将赋值在 module.exports 上的对象返回：
+
+```js
+// lib/module.js
+// ...
+
+Module.prototype._compile = function(content, filename) {
+  // ...
+
+  var compiledWrapper = runInThisContext(wrapper, {
+    filename: filename,
+    lineOffset: 0,
+    displayErrors: true
+  });
+
+  // ...
+  const args = [this.exports, require, this, filename, dirname];
+
+  const result = compiledWrapper.apply(this.exports, args);
+  // ...
+};
+```
+
+## 循环依赖

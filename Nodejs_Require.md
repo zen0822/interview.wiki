@@ -41,16 +41,21 @@ Local<String> MainSource(Environment* env) {
 }
 ```
 
-在该函数内则会接着调用 src/node.js 中的代码，并执行 startup 函数：
+在该函数内则会接着调用 bootstrap_node.js 
+src/node.js 中的代码，并执行 startup 函数：
 
 ```js
-// src/node.js
-// ...
+// lib/internal/bootstrap_node.js
+'use strict';
 
-function startup() {
-  // ...
-  Module.runMain();
-}
+(function(process) {
+  function startup() {
+    // ...
+    Module.runMain();
+  }
+
+  startup();
+});
 
 // lib/module.js
 // ...
@@ -197,3 +202,25 @@ function tryPackage(requestPath, exts) {
 4. bar/index.node
 
 #### 如果在所有目录中，都无法找到 bar 对应的文件或目录，就抛出一个错误。
+
+## 执行模块
+
+在取得了模块的完整路径后，便该是执行模块了，我们以执行 .js 后缀的 JavaScript 模块为例。首先 Node.js 会通过 fs.readFileSync 方法，以 UTF-8 的格式，将 JavaScript 代码以字符串的形式读出，传递给内部方法 module._compile，在这个内部方法里，则会调用 NativeModule.wrap 方法，将我们的模块代码包裹在一个函数中：
+
+```js
+// https://github.com/nodejs/node/blob/master/lib/internal/modules/cjs/loader.js
+// ...
+
+NativeModule.wrap = function(script) {
+  return NativeModule.wrapper[0] + script + NativeModule.wrapper[1];
+};
+
+NativeModule.wrapper = [
+  '(function (exports, require, module, __filename, __dirname) { ',
+  '\n});'
+];
+```
+
+所以，这便解答了我们之前提出的，在 global 对象下取不到它们的问题，因为它们是以包裹在外的函数的参数的形式传递进来的。所以顺便提一句，我们平常在文件的顶上写的 use strict ，其实最终声明的并不是 script-level 的严格模式，而都是 function-level 的严格模式。
+
+> 其中 NativeModule 对象为 Node.js 在当前的函数体的局部作用域内，实现的一个最小可用的模块加载器，具有缓存等基本功能。

@@ -13,7 +13,7 @@ node ./index.js
 ```c++
 // src/node.cc
 // ...
-void LoadEnvironment(Environment* env) { 
+void LoadEnvironment(Environment* env) {
   // ...
   Local<Value> f_value = ExecuteString(env, MainSource(env), script_name);
   // ...
@@ -41,7 +41,7 @@ Local<String> MainSource(Environment* env) {
 }
 ```
 
-在该函数内则会接着调用 bootstrap_node.js 
+在该函数内则会接着调用 bootstrap_node.js
 src/node.js 中的代码，并执行 startup 函数：
 
 ```js
@@ -81,6 +81,7 @@ Module.prototype.require = function(path) {
 ```
 
 所以说，当我们在命令行中敲下 node ./index.js，某种意义上，可以说随后 Node.js 的表现即为立刻进行一次 require ， 即：
+
 ```js
 require('./index.js')
 ```
@@ -147,32 +148,32 @@ function tryPackage(requestPath, exts) {
 
 按顺序判断
 
-#### 如果 X 是内置模块（比如 require('http'）) 
+#### 如果 X 是内置模块（比如 require('http'）)
 
 1. 返回该模块。
-2. 不再继续执行。 
+2. 不再继续执行。
 
-#### 如果 X 以 "./" 或者 "/" 或者 "../" 开头 
+#### 如果 X 以 "./" 或者 "/" 或者 "../" 开头
 
-1. 根据 X 所在的父模块，确定 X 的绝对路径。 
-2. 将 X 当成文件，依次查找下面文件，只要其中有一个存在，就返回该文件，不再继续执行。 
+1. 根据 X 所在的父模块，确定 X 的绝对路径。
+2. 将 X 当成文件，依次查找下面文件，只要其中有一个存在，就返回该文件，不再继续执行。
 
 + X
 + X.js
 + X.json
 + X.node
 
-3. 将 X 当成目录，依次查找下面文件，只要其中有一个存在，就返回该文件，不再继续执行。 
+3. 将 X 当成目录，依次查找下面文件，只要其中有一个存在，就返回该文件，不再继续执行。
 
 + X/package.json（main字段）
 + X/index.js
 + X/index.json
 + X/index.node
 
-#### 如果 X 不带路径 
+#### 如果 X 不带路径
 
-1. 根据 X 所在的父模块，确定 X 可能的安装目录。 
-2. 依次在每个目录中，将 X 当成文件名或目录名加载。 
+1. 根据 X 所在的父模块，确定 X 可能的安装目录。
+2. 依次在每个目录中，将 X 当成文件名或目录名加载。
 
 #### 抛出错误 "not found"
 
@@ -180,28 +181,28 @@ function tryPackage(requestPath, exts) {
 
 当前脚本文件 /home/ry/projects/foo.js 执行了 require('bar') ，这属于上面的第三种情况。Node 内部运行过程如下。
 
-#### 首先，确定 x 的绝对路径可能是下面这些位置，依次搜索每一个目录。
+#### 首先，确定 x 的绝对路径可能是下面这些位置，依次搜索每一个目录
 
 + /home/ry/projects/node_modules/bar
 + /home/ry/node_modules/bar
 + /home/node_modules/bar
 + /node_modules/bar
 
-#### 搜索时，Node 先将 bar 当成文件名，依次尝试加载下面这些文件，只要有一个成功就返回。
+#### 搜索时，Node 先将 bar 当成文件名，依次尝试加载下面这些文件，只要有一个成功就返回
 
 1. bar
 2. bar.js
 3. bar.json
 4. bar.node
 
-#### 如果都不成功，说明 bar 可能是目录名，于是依次尝试加载下面这些文件。
+#### 如果都不成功，说明 bar 可能是目录名，于是依次尝试加载下面这些文件
 
 1. bar/package.json（main字段）
 2. bar/index.js
 3. bar/index.json
 4. bar/index.node
 
-#### 如果在所有目录中，都无法找到 bar 对应的文件或目录，就抛出一个错误。
+#### 如果在所有目录中，都无法找到 bar 对应的文件或目录，就抛出一个错误
 
 ## 包装模块
 
@@ -249,3 +250,5 @@ Module.prototype._compile = function(content, filename) {
 ```
 
 ## 循环依赖
+
+

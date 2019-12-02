@@ -186,54 +186,81 @@ require('./index.js')
 // lib/module.js
 // ...
 
-Module._findPath = function(request, paths) {
-  // 优先取缓存
-  var cacheKey = JSON.stringify({request: request, paths: paths});
-  if (Module._pathCache[cacheKey]) {
-    return Module._pathCache[cacheKey];
+Module._findPath = function(request, paths, isMain) {
+  const absoluteRequest = path.isAbsolute(request);
+  if (absoluteRequest) {
+    paths = [''];
+  } else if (!paths || paths.length === 0) {
+    return false;
   }
 
-  // ...
-  for (var i = 0, PL = paths.length; i < PL; i++) {
+  const cacheKey = request + '\x00' +
+                (paths.length === 1 ? paths[0] : paths.join('\x00'));
+  const entry = Module._pathCache[cacheKey]; // 优先取缓存
+  if (entry)
+    return entry;
+
+  var exts;
+  var trailingSlash = request.length > 0 &&
+    request.charCodeAt(request.length - 1) === CHAR_FORWARD_SLASH;
+  if (!trailingSlash) {
+    trailingSlash = /(?:^|\/)\.?\.$/.test(request);
+  }
+
+  // For each path
+  for (var i = 0; i < paths.length; i++) {
+    // Don't search further if path doesn't exist
+    const curPath = paths[i];
+    if (curPath && stat(curPath) < 1) continue;
+    var basePath = resolveExports(curPath, request, absoluteRequest);
+    var filename;
+
+    var rc = stat(basePath);
     if (!trailingSlash) {
-      const rc = stat(basePath);
-      if (rc === 0) {  // 若是文件.
-        filename = toRealPath(basePath);
-      } else if (rc === 1) {  // 若是目录
-        filename = tryPackage(basePath, exts);
+      if (rc === 0) { // 若是文件.
+        if (!isMain) {
+          if (preserveSymlinks) {
+            filename = path.resolve(basePath);
+          } else {
+            filename = toRealPath(basePath);
+          }
+        } else if (preserveSymlinksMain) {
+          // For the main module, we use the preserveSymlinksMain flag instead
+          // mainly for backward compatibility, as the preserveSymlinks flag
+          // historically has not applied to the main module.  Most likely this
+          // was intended to keep .bin/ binaries working, as following those
+          // symlinks is usually required for the imports in the corresponding
+          // files to resolve; that said, in some use cases following symlinks
+          // causes bigger problems which is why the preserveSymlinksMain option
+          // is needed.
+          filename = path.resolve(basePath);
+        } else {
+          filename = toRealPath(basePath);
+        }
       }
 
       if (!filename) {
         // 带上 .js .json .node 后缀进行尝试
-        filename = tryExtensions(basePath, exts);
+        if (exts === undefined)
+          exts = Object.keys(Module._extensions);
+        filename = tryExtensions(basePath, exts, isMain);
       }
     }
 
-    if (!filename) {
-      filename = tryPackage(basePath, exts);
-    }
-
-    if (!filename) {
-      // 尝试 index.js index.json index.node
-      filename = tryExtensions(path.resolve(basePath, 'index'), exts);
+    if (!filename && rc === 1) {  // 是目录.
+      // 获取 package.json 中 main 属性的值
+      if (exts === undefined)
+        exts = Object.keys(Module._extensions);
+      filename = tryPackage(basePath, exts, isMain, request);
     }
 
     if (filename) {
-      // ...
       Module._pathCache[cacheKey] = filename;
       return filename;
     }
   }
   return false;
 };
-
-function tryPackage(requestPath, exts) {
-  var pkg = readPackage(requestPath); // 获取 package.json 中 main 属性的值
-
-  // ...
-  return tryFile(filename) || tryExtensions(filename, exts) ||
-         tryExtensions(path.resolve(filename, 'index'), exts);
-}
 ```
 
 ### 总结分析规则
@@ -271,12 +298,12 @@ function tryPackage(requestPath, exts) {
 
 ### 例子
 
-当前脚本文件 /home/ry/projects/foo.js 执行了 require('bar') ，这属于上面的第三种情况。Node 内部运行过程如下。
+当前脚本文件 /home/zen/projects/foo.js 执行了 require('bar') ，这属于上面的第三种情况。Node 内部运行过程如下。
 
 #### 首先，确定 x 的绝对路径可能是下面这些位置，依次搜索每一个目录
 
-+ /home/ry/projects/node_modules/bar
-+ /home/ry/node_modules/bar
++ /home/zen/projects/node_modules/bar
++ /home/zen/node_modules/bar
 + /home/node_modules/bar
 + /node_modules/bar
 
@@ -298,7 +325,7 @@ function tryPackage(requestPath, exts) {
 
 ## 包装模块
 
-在取得了模块的完整路径后，便该是执行模块了，我们以执行 .js 后缀的 JavaScript 模块为例。首先 Node.js 会通过 fs.readFileSync 方法，以 UTF-8 的格式，将 JavaScript 代码以字符串的形式读出，传递给内部方法 module._compile，在这个内部方法里，则会调用 NativeModule.wrap 方法，将我们的模块代码包裹在一个函数中：
+在取得了模块的完整路径后，便该是执行模块了，我们以执行 .js 后缀的 JavaScript 模块为例。首先 Node.js 会通过 fs.readFileSync 方法，以 UTF-8 的格式，将 JavaScript 代码以字符串的形式读出，传递给内部方法 module._compile，在这个内部方法里，则会调用 Module.wrap 方法，将我们的模块代码包裹在一个函数中：
 
 ```js
 // lib/internal/modules/cjs/loader.js

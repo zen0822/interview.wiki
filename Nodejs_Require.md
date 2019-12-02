@@ -1,4 +1,4 @@
-# Require 发生的故事
+# Require 什么
 
 ## 执行 node 命令行
 
@@ -8,62 +8,154 @@
 node ./index.js
 ```
 
-之后，src/node.cc 中的 node::LoadEnvironment 函数会被调用
+入口文件在 src/node_main.cc 中，主要任务为将参数传入 node::Start 函数
+之后，src/node.cc 中的 node::LoadEnvironment 函数会被调用，初始化环境
+
+```c++
+// src/node_main.cc
+// ...
+
+int main(int argc, char *argv[]) {
+  setvbuf(stderr, NULL, _IOLBF, 1024);
+  return node::Start(argc, argv);
+}
+```
 
 ```c++
 // src/node.cc
 // ...
 void LoadEnvironment(Environment* env) {
-  // ...
-  Local<Value> f_value = ExecuteString(env, MainSource(env), script_name);
-  // ...
+  CHECK(env->is_main_thread());
+  // TODO(joyeecheung): Not all of the execution modes in
+  // StartMainThreadExecution() make sense for embedders. Pick the
+  // useful ones out, and allow embedders to customize the entry
+  // point more directly without using _third_party_main.js
+  USE(StartMainThreadExecution(env));
 }
 
-static void StartNodeInstance(void* arg) {
-  // ...
-  {
-      Environment::AsyncCallbackScope callback_scope(env);
-      LoadEnvironment(env);
-  }
-  // ...
-}
-
-// src/node_javascript.cc
 // ...
+MaybeLocal<Value> StartMainThreadExecution(Environment* env) {
+  // To allow people to extend Node in different ways, this hook allows
+  // one to drop a file lib/_third_party_main.js into the build
+  // directory which will be executed instead of Node's normal loading.
+  if (NativeModuleEnv::Exists("_third_party_main")) {
+    return StartExecution(env, "internal/main/run_third_party_main");
+  }
 
-Local<String> MainSource(Environment* env) {
-  return String::NewFromUtf8(
-      env->isolate(),
-      reinterpret_cast<const char*>(internal_bootstrap_node_native),
-      NewStringType::kNormal,
-      sizeof(internal_bootstrap_node_native)
-  ).ToLocalChecked();
+  std::string first_argv;
+  if (env->argv().size() > 1) {
+    first_argv = env->argv()[1];
+  }
+
+  if (first_argv == "inspect" || first_argv == "debug") {
+    return StartExecution(env, "internal/main/inspect");
+  }
+
+  if (per_process::cli_options->print_help) {
+    return StartExecution(env, "internal/main/print_help");
+  }
+
+  if (per_process::cli_options->print_bash_completion) {
+    return StartExecution(env, "internal/main/print_bash_completion");
+  }
+
+  if (env->options()->prof_process) {
+    return StartExecution(env, "internal/main/prof_process");
+  }
+
+  // -e/--eval without -i/--interactive
+  if (env->options()->has_eval_string && !env->options()->force_repl) {
+    return StartExecution(env, "internal/main/eval_string");
+  }
+
+  if (env->options()->syntax_check_only) {
+    return StartExecution(env, "internal/main/check_syntax");
+  }
+
+  if (!first_argv.empty() && first_argv != "-") {
+    return StartExecution(env, "internal/main/run_main_module");
+  }
+
+  if (env->options()->force_repl || uv_guess_handle(STDIN_FILENO) == UV_TTY) {
+    return StartExecution(env, "internal/main/repl");
+  }
+
+  return StartExecution(env, "internal/main/eval_stdin");
 }
+```
+
+初始化环境
+
+```c++
+// src/node_main_instance.cc
+// ...
+int NodeMainInstance::Run() {
+  // ...
+
+  if (exit_code == 0) {
+    {
+      AsyncCallbackScope callback_scope(env.get());
+      env->async_hooks()->push_async_ids(1, 0);
+      LoadEnvironment(env.get());
+      env->async_hooks()->pop_async_id(1);
+    }
+
+    // ...
+  }
+
+  // ...
+
+  return exit_code;
+}
+```
+
+StartMainThreadExecution 里面的判断条件 ***!first_argv.empty() && first_argv != "-"*** 成立运行的 js 文件
+
+```js
+// lib/internal/main/run_main_module.js
+
+'use strict';
+
+const {
+  prepareMainThreadExecution
+} = require('internal/bootstrap/pre_execution');
+
+prepareMainThreadExecution(true);
+
+const CJSModule = require('internal/modules/cjs/loader');
+
+markBootstrapComplete();
+
+// Note: this actually tries to run the module as a ESM first if
+// --experimental-modules is on.
+// TODO(joyeecheung): can we move that logic to here? Note that this
+// is an undocumented method available via `require('module').runMain`
+CJSModule.runMain();
 ```
 
 在该函数内则会接着调用 bootstrap_node.js
 src/node.js 中的代码，并执行 startup 函数：
 
 ```js
-// lib/internal/bootstrap_node.js
-'use strict';
-
-(function(process) {
-  function startup() {
-    // ...
-    Module.runMain();
-  }
-
-  startup();
-});
-
-// lib/module.js
+// lib/internal/modules/cjs/loader.js
 // ...
 
+// Bootstrap main module.
 Module.runMain = function() {
-  // ...
+  // Load the main module--the command line argument.
+  if (experimentalModules) {
+    asyncESM.loaderPromise.then((loader) => {
+      return loader.import(pathToFileURL(process.argv[1]).href);
+    })
+    .catch((e) => {
+      internalBinding('errors').triggerUncaughtException(
+        e,
+        true /* fromPromise */
+      );
+    });
+    return;
+  }
   Module._load(process.argv[1], null, true);
-  // ...
 };
 ```
 
@@ -209,43 +301,87 @@ function tryPackage(requestPath, exts) {
 在取得了模块的完整路径后，便该是执行模块了，我们以执行 .js 后缀的 JavaScript 模块为例。首先 Node.js 会通过 fs.readFileSync 方法，以 UTF-8 的格式，将 JavaScript 代码以字符串的形式读出，传递给内部方法 module._compile，在这个内部方法里，则会调用 NativeModule.wrap 方法，将我们的模块代码包裹在一个函数中：
 
 ```js
-// https://github.com/nodejs/node/blob/master/lib/internal/modules/cjs/loader.js
+// lib/internal/modules/cjs/loader.js
 // ...
 
-NativeModule.wrap = function(script) {
-  return NativeModule.wrapper[0] + script + NativeModule.wrapper[1];
+let wrap = function(script) {
+  return Module.wrapper[0] + script + Module.wrapper[1];
 };
 
-NativeModule.wrapper = [
+const wrapper = [
   '(function (exports, require, module, __filename, __dirname) { ',
   '\n});'
 ];
+
+let wrapperProxy = new Proxy(wrapper, {
+  set(target, property, value, receiver) {
+    patched = true;
+
+    return Reflect.set(target, property, value, receiver);
+  },
+
+  defineProperty(target, property, descriptor) {
+    patched = true;
+    return Object.defineProperty(target, property, descriptor);
+  }
+});
+
+Object.defineProperty(Module, 'wrap', {
+  get() {
+    return wrap;
+  },
+
+  set(value) {
+    patched = true;
+    wrap = value;
+  }
+});
+
+Object.defineProperty(Module, 'wrapper', {
+  get() {
+    return wrapperProxy;
+  },
+
+  set(value) {
+    patched = true;
+    wrapperProxy = value;
+  }
+});
 ```
 
 所以，这便解答了我们之前提出的，在 global 对象下取不到它们的问题，因为它们是以包裹在外的函数的参数的形式传递进来的。所以顺便提一句，我们平常在文件的顶上写的 use strict ，其实最终声明的并不是 script-level 的严格模式，而都是 function-level 的严格模式。
 
-> 其中 NativeModule 对象为 Node.js 在当前的函数体的局部作用域内，实现的一个最小可用的模块加载器，具有缓存等基本功能。
+> Reflect 是一个内置的对象，它提供拦截 JavaScript 操作的方法。这些方法与处理器对象的方法相同。Reflect不是一个函数对象，因此它是不可构造的。
+> Reflect.set 方法允许你在对象上设置属性。它的作用是给属性赋值。
+> handler.defineProperty() 用于拦截对对象的 Object.defineProperty() 操作
 
 最后一步， Node.js 会使用 vm.runInThisContext 执行这个拼接完毕的字符串，取得一个 JavaScript 函数，最后带着对应的对象参数执行它们，并将赋值在 module.exports 上的对象返回：
 
 ```js
-// lib/module.js
+// lib/internal/modules/cjs/loader.js
 // ...
 
+// Run the file contents in the correct scope or sandbox. Expose
+// the correct helper variables (require, module, exports) to
+// the file.
+// Returns exception, if any.
 Module.prototype._compile = function(content, filename) {
-  // ...
+  let compiledWrapper;
+  const wrapper = Module.wrap(content);
+  var result
 
-  var compiledWrapper = runInThisContext(wrapper, {
-    filename: filename,
+  compiledWrapper = vm.runInThisContext(wrapper, {
+    filename,
     lineOffset: 0,
-    displayErrors: true
+    displayErrors: true,
+    importModuleDynamically: experimentalModules ? async (specifier) => {
+      const loader = await asyncESM.loaderPromise;
+      return loader.import(specifier, normalizeReferrerURL(filename));
+    } : undefined,
   });
 
-  // ...
-  const args = [this.exports, require, this, filename, dirname];
-
-  const result = compiledWrapper.apply(this.exports, args);
-  // ...
+  result = compiledWrapper.call(thisValue, exports, require, module,
+  return result;
 };
 ```
 
@@ -253,23 +389,31 @@ Module.prototype._compile = function(content, filename) {
 
 通过上文我们已经可以知道，在 Module._load 内部方法里 Node.js 在加载模块之前，首先就会把传模块内的 module 对象的引用给缓存起来（此时它的 exports 属性还是一个空对象），module.loaded 为 false，执行完模块了 module.loaded 设置为 true，然后执行模块内代码，在这个过程中渐渐为 module.exports 对象附上该有的属性。所以当 Node.js 这么做时，出现循环依赖的时候，仅仅只会让循环依赖点取到运行过程的值，而不会让 require 死循环卡住。一个经典的例子：
 
+一加载 a.js 就会缓存就进入 Module._pathCache['a.js']，此时 a.js：module.exports = { }，继续运行 exports.done = false，module.exports = { done: false }，加载 b.js
+
 ```js
 // a.js
 'use strict'
 console.log('a starting')
 exports.done = false
+
 var b = require('./b')
+
 console.log(`in a, b.done=${b.done}`)
 exports.done = true
 console.log('a done')
 ```
+
+b.js 获得的 a 模块是去缓存指针地址里面取的，所以此时 a 模块的 module.export.done 是 false
 
 ```js
 // b.js
 'use strict'
 console.log('b start')
 exports.done = false
+
 let a = require('./a')
+
 console.log(`in b, a.done=${a.done}`)
 exports.done = true
 console.log('b done')
@@ -279,8 +423,10 @@ console.log('b done')
 // main.js
 'use strict'
 console.log('main start')
+
 let a = require('./a')
 let b = require('./b')
+
 console.log(`in main, a.done=${a.done}, b.done=${b.done}`)
 ```
 
@@ -296,3 +442,7 @@ in a, b.done=true
 a done
 in main, a.done=true, b.done=true
 ```
+
+## 参考
+
++ nodejs 源码以 [v12.x 版本](https://github.com/nodejs/node/tree/v12.x) 为准

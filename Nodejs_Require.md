@@ -1,5 +1,19 @@
 # Require 什么
 
+## 目录
+
+<details>
+  <summary>展开</summary>
+
+  + [执行 node 命令行](#执行-node-命令行)
+  + [路径分析](#路径分析)
+    + [总结分析规则](#总结分析规则)
+    + [例子](#例子)
+  + [包装模块](#包装模块)
+  + [循环依赖](#循环依赖)
+  + [参考](#参考)
+</details>
+
 ## 执行 node 命令行
 
 当我们在命令行中敲下：
@@ -469,6 +483,14 @@ in a, b.done=true
 a done
 in main, a.done=true, b.done=true
 ```
+
+## 对比其他模块规范
+
+### cmd、umd 和 amd
+
+### ES Module
+
+### script Module
 
 ## 参考
 

@@ -1,5 +1,8 @@
+# Vue MVVM 核心模块解析
+
 ## 图解
-![](https://github.com/zen0822/interview/blob/master/static/img/2019112801.png)
+
+![MVVM 图片概览](https://github.com/zen0822/interview/blob/master/static/img/2019112801.png)
 
 ### 观察者模式（Observer, Watcher, Dep)
 
@@ -76,12 +79,12 @@ function defineReactive (obj, key, val) {
 
             if (Dep.target) {
               dep.depend() // 触发当前依赖 Dep 加入 Dep.target(Watcher.addDep(this))
-              
+
               if (childOb) {
                 // 子元素变成了可观察者对象，Dep.target 触发变成当前的 Watcher 对象，
                 // 所以需要将当前的 Dep.target 加入到这个可观察者对象
                 childOb.dep.depend()
-                
+
                 if (Array.isArray(value)) {
                   dependArray(value)
                 }

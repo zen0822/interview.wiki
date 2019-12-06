@@ -31,6 +31,10 @@ Cross-Site Scripting（跨站脚本攻击）简称 XSS，是一种代码注入�
 
 *这种攻击常见于带有用户保存数据的网站功能，如论坛发帖、商品评论、用户私信等。*
 
+### 例子
+
+服务端没过滤 <script> 等相关字符，导致服务端如果渲染这部分数据的话，会产生影响。例如评论输入 <script>alert('hi')</script>
+
 ## 反射型 XSS
 
 ### 反射型 XSS 的攻击步骤
@@ -55,6 +59,12 @@ post 请求：
 
 POST 的内容也可以触发反射型 XSS，只不过其触发条件比较苛刻（需要构造表单提交页面，并引导用户点击），所以非常少见。
 
+### 例子
+
+get：服务端代码里面根据 url 的 search 参数执行数据库操作
+
+post：服务端代码里面根据请求的 cookie 参数执行相关操作
+
 ## DOM 型 XSS
 
 ### DOM 型 XSS 的攻击步骤：
@@ -68,3 +78,12 @@ POST 的内容也可以触发反射型 XSS，只不过其触发条件比较苛�
 4. 恶意代码窃取用户数据并发送到攻击者的网站，或者冒充用户的行为，调用目标网站接口执行攻击者指定的操作。
 
 > DOM 型 XSS 跟前两种 XSS 的区别：DOM 型 XSS 攻击中，取出和执行恶意代码由浏览器端完成，属于前端 JavaScript 自身的安全漏洞，而其他两种 XSS 都属于服务端的安全漏洞。
+
+### 例子
+
+JS 代码里面根据 url 的 search 参数执行 window.location.href 的跳转
+
+```
+// www.example.com/login?returnUrl=www.a.com
+window.location.href = returnUrl
+```

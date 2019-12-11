@@ -20,6 +20,7 @@
 - [浏览器](https://github.com/zen0822/interview/wiki/浏览器)
   - [渲染过程](https://github.com/zen0822/interview/wiki/浏览器_渲染过程)
   - [GC](https://github.com/zen0822/interview/wiki/浏览器_GC)
+  - [Script 的 defer 和 async](https://github.com/zen0822/interview/wiki/浏览器_Script-的-defer-和-async)
 - [算法](https://github.com/zen0822/interview/wiki/算法)
   - [shuffle 洗牌算法](https://github.com/zen0822/interview/wiki/算法_shuffle-洗牌算法)
   - [深度优先搜索算法](https://github.com/zen0822/interview/wiki/算法_深度优先搜索算法)

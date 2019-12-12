@@ -36,7 +36,7 @@
 > 
 
 > 页面事件的生命周期：
-> + `DOMContentLoaded` 事件在 `DOM` 树构建完毕后被触发，`DOM` 树解析完毕，此时 `GPU` 还没开始根据 `CSS` 树开始绘画，完成之后才会触发 `DOMContentLoaded`，我们可以在这个阶段使用 JS 去访问元素。
+> + `DOMContentLoaded`：`DOM` 树解析完毕，此时 `GPU` 还没开始根据 `CSS` 树开始绘画，完成之后才会触发 `DOMContentLoaded`，我们可以在这个阶段使用 JS 去访问元素。
 >   + `async` 和 `defer` 的脚本可能还没有执行。
 >   + 图片及其他资源文件可能还在下载中。
 > + `load` 事件在页面所有资源被加载完毕后触发，通常我们不会用到这个事件，因为我们不需要等那么久。`window.load` 只会执行第一次赋值的函数，无论是函数形式赋值还是标签内赋值 `<body onload="alert('d');">`

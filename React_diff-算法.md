@@ -22,7 +22,7 @@ React 的 `diff` 算法是保证**虚拟 DOM** 高效的保证
 
 具体的操作顺序：create A → create B → creact C → delete A。
 
-![跨级移动](https://github.com/zen0822/interview/blob/master/static/img/2019121201.png)
+![跨级移动](https://github.com/zen0822/interview/blob/master/static/img/2019121601.jpg)
 
 > 注意：在开发组件时，保持稳定的 `DOM` 结构会有助于性能的提升。例如，可以通过 `CSS` 隐藏或显示节点，而不是真的移除或添加 `DOM` 节点。
 

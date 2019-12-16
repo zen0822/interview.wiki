@@ -1,0 +1,43 @@
+# React diff 算法
+
+React 的 `diff` 算法是保证**虚拟 DOM** 高效的保证
+
+### React的diff策略
+
+1. 忽略 `Web UI` 中 `DOM` 节点跨层级移动，因为跨层级的移动操作特别少，可以忽略不计；
+2. 拥有相同类的两个组件产生的 `DOM` 结构也是相似的，不同类的两个组件产生的 `DOM` 结构则不相同
+3. 对于同一层级的一组子节点，通过分配唯一 id 进行区分（key值）
+
+在 `Web UI` 的场景下，基于以上三个点，`React` 对 `tree diff`、`component diff`、`element diff` 进行优化，将普适 diff 的复杂度降低到一个数量级，保证了整体 UI 界面的构建性能！
+
+## Tree diff
+
+基于策略一，`React` 的做法是把 `dom tree` 分层级，对于两个 `dom tree` 只比较同一层次的节点，只对同一个父节点下的所有的子节点进行比较，不会做进一步比较，这样只需要对 `dom tree` 进行一次遍历就完成了两个 `tree` 的比较。这样就把传统的树的 `diff` 算法的时间复杂度 `O(n^3)` 变成线性的 `O(n)`。
+
+![层级比较](https://github.com/zen0822/interview/blob/master/static/img/2019121202.png)
+
+### 跨级 DOM 的移动
+
+两个 tree 进行对比，右边的新 tree 发现 A 节点已经没有了，则会直接销毁 A 以及下面的子节点 B、C；在 D 节点上面发现多了一个 A 节点，则会重新创建一个新的 A 节点以及相应的子节点。
+
+具体的操作顺序：create A → create B → creact C → delete A。
+
+![跨级移动](https://github.com/zen0822/interview/blob/master/static/img/2019121201.png)
+
+> 注意：在开发组件时，保持稳定的 `DOM` 结构会有助于性能的提升。例如，可以通过 `CSS` 隐藏或显示节点，而不是真的移除或添加 `DOM` 节点。
+
+## Component diff
+
+React 应用是基于组件构建的，对于组件的比较优化侧重于以下几点：  
+
+1. 同一类型组件遵从 `tree diff` 比较 `v-dom` 树
+2. 不通类型组件，先将该组件归类为 `dirty component`，替换下整个组件下的所有子节点
+3. 同一类型组件 `v-dom` 没有变化，`React` 允许开发者使用 `shouldComponentUpdate()` 来判断该组件是否进行 `diff`，运用得当可以节省 `diff` 计算时间，提升性能
+
+> 当 `shouldComponentUpdate` 返回 `true`，这个过程是向叶子节点传递的，比如：父节点返回 `true`，它有两个叶子节点 A 和 B ，那么 A 和 B 会被要求执行 `mount` 或者 `update` 的生命周期，如果 A 的 `shouldComponentUpdate` 返回 `false`，B 返回 `true`，那么只有 B 更新。
+
+不同类组件对比：
+
+![不同类组件对比](https://github.com/zen0822/interview/blob/master/static/img/2019121203.png)
+
+不同类型的组件直接删除，停止 `diff` 算法。正如 React 官方博客所言：不同类型的 component 是很少存在相似 DOM tree 的机会，因此这种极端因素很难在实现开发过程中造成重大影响的。

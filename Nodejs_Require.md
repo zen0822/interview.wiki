@@ -12,6 +12,7 @@
   + [包装模块](#包装模块)
   + [循环依赖](#循环依赖)
   + [参考](#参考)
+  + [面试建议](#面试建议)
 </details>
 
 ## 执行 node 命令行
@@ -491,6 +492,14 @@ in main, a.done=true, b.done=true
 ### ES Module
 
 ### script Module
+
+## 面试建议
+
+CommonJS 规范和 ES Module 的区别：
+
+    commonJs是被加载的时候运行，esModule是编译的时候运行
+    commonJs输出的是值的浅拷贝，esModule输出值的引用
+    commentJs具有缓存。在第一次被加载时，会完整运行整个文件并输出一个对象，拷贝（浅拷贝）在内存中。下次加载文件时，直接从内存中取值
 
 ## 参考
 

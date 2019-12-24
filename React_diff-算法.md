@@ -44,7 +44,11 @@ React 应用是基于组件构建的，对于组件的比较优化侧重于以�
 
 ## Element diff
 
+### 没有 key 的普通对比
 
+如下图，老集合中包含节点：A、B、C、D，更新后的新集合中包含节点：B、A、D、C，此时新老集合进行 diff 差异化对比，发现 B != A，则创建并插入 B 至新集合，删除老集合 A；以此类推，创建并插入 A、D 和 C，删除 B、C 和 D。
+
+![强制节点对比](https://github.com/zen0822/interview/blob/master/static/img/2019121604.png)
 
 ## 面试经验
 

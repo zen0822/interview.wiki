@@ -504,3 +504,5 @@ CommonJS 规范和 ES Module 的区别：
 ## 参考
 
 + nodejs 源码以 [v12.x 版本](https://github.com/nodejs/node/tree/v12.x) 为准
++ [JS模块化——CommonJS AMD CMD UMD ES6 Module 比较](https://juejin.im/post/5d9feafdf265da5b794f1d89)
++ [AMD , CMD, CommonJS，ES Module，UMD](https://juejin.im/post/5b7d2f45e51d4538826f4c28)

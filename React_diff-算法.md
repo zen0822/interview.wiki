@@ -54,7 +54,13 @@ React 应用是基于组件构建的，对于组件的比较优化侧重于以�
 
 可以谈谈 React diff 算法吗：
 
-    React 通过制定大胆的 diff 策略，将 O(n3) 复杂度的问题转换成 O(n) 复杂度的问题；
-    React 通过分层求异的策略，对 tree diff 进行算法优化；
-    React 通过相同类生成相似树形结构，不同类生成不同树形结构的策略，对 component diff 进行算法优化；
-    React 通过设置唯一 key的策略，对 element diff 进行算法优化；
+> React 通过制定大胆的 diff 策略，将 O(n^3) 复杂度的问题转换成 O(n) 复杂度的问题；
+> React 通过分层求异的策略，对 tree diff 进行算法优化；
+> React 通过相同类生成相似树形结构，不同类生成不同树形结构的策略，对 component diff 进行算法优化；
+> React 通过设置唯一 key的策略，对 element diff 进行算法优化；
+
+减少 `render()` 函数的调用：
+
+1. `shouldComponentUpdate`；
+2. `PureComponent`
+3. `onClick` 或者 `props` 的函数属性绑定的函数不要是匿名函数，因为对象的地址不同 `props` 就不同，会导致触发 `component diff`

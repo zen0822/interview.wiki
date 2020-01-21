@@ -1,4 +1,6 @@
-### 可达性
+# GC
+
+## 可达性
 
 JavaScript 中主要的内存管理概念是***可达性***。
 
@@ -20,7 +22,7 @@ JavaScript 中主要的内存管理概念是***可达性***。
 
 在 JavaScript 引擎中有一个被称作垃圾回收器的东西在后台执行。它监控着所有对象的状态，并删除掉那些已经不可达的。
 
-### 内部算法
+## 内部算法
 
 垃圾回收的基本算法被称为 “mark-and-sweep”。
 
@@ -35,4 +37,12 @@ JavaScript 中主要的内存管理概念是***可达性***。
 
 ![图片：垃圾回收过程](https://zh.javascript.info/article/garbage-collection/garbage-collection-5.png)
 
-参考：[垃圾回收](https://zh.javascript.info/garbage-collection#ke-da-xing)
+## 参考
+
+[垃圾回收](https://zh.javascript.info/garbage-collection#ke-da-xing)
+[Node.js内存管理和V8垃圾回收机制](https://cloud.tencent.com/developer/article/1462409)
+
+## 面试参考
+
+### 简要说说浏览器的垃圾回收
+    js 的内存管理主要是‘可达性’，算法是用 “mark-and-sweep” 标记，Mark-Sweep 处理时分为标记、清除两个步骤。

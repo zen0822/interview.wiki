@@ -29,7 +29,6 @@
 - [数据结构](https://github.com/zen0822/interview/wiki/数据结构)
 - [设计思想](https://github.com/zen0822/interview/wiki/设计思想)
   - [函数式编程](https://github.com/zen0822/interview/wiki/设计思想_函数式编程)
-  - [常用设计模式](https://github.com/zen0822/interview/wiki/设计思想_函数式编程)
 - [网络安全](https://github.com/zen0822/interview/wiki/网络安全)
   - 服务端
   - 客户端

@@ -2,11 +2,15 @@
 
 React 的 `diff` 算法是保证**虚拟 DOM** 高效的保证
 
-### React的diff策略
+### 传统 diff 算法
+
+通过循环递归对节点进行依次对比，新旧 tree 进行遍历,然后还有进行排序,算法复杂度达到 O(n^3) ——如果要展示 1000 个节点，得执行上亿次比较
+
+### React 的 diff 策略
 
 1. 忽略 `Web UI` 中 `DOM` 节点跨层级移动，因为跨层级的移动操作特别少，可以忽略不计；
 2. 拥有相同类的两个组件产生的 `DOM` 结构也是相似的，不同类的两个组件产生的 `DOM` 结构则不相同
-3. 对于同一层级的一组子节点，通过分配唯一 id 进行区分（key值）
+3. 对于同一层级的一组子节点，通过分配唯一 id 进行区分（key 值和 tag 值）
 
 在 `Web UI` 的场景下，基于以上三个点，`React` 对 `tree diff`、`component diff`、`element diff` 进行优化，将普适 diff 的复杂度降低到一个数量级，保证了整体 UI 界面的构建性能！
 
@@ -28,19 +32,30 @@ React 的 `diff` 算法是保证**虚拟 DOM** 高效的保证
 
 ## Component diff
 
-React 应用是基于组件构建的，对于组件的比较优化侧重于以下几点：  
+React 应用是基于组件构建的，对于组件的比较优化侧重于以下几点：
 
 1. 同一类型组件遵从 `tree diff` 比较 `v-dom` 树
 2. 不通类型组件，先将该组件归类为 `dirty component`，替换下整个组件下的所有子节点
 3. 同一类型组件 `v-dom` 没有变化，`React` 允许开发者使用 `shouldComponentUpdate()` 来判断该组件是否进行 `diff`，运用得当可以节省 `diff` 计算时间，提升性能
 
-> 当 `shouldComponentUpdate` 返回 `true`，这个过程是向叶子节点传递的，比如：父节点返回 `true`，它有两个叶子节点 A 和 B ，那么 A 和 B 会被要求执行 `mount` 或者 `update` 的生命周期，如果 A 的 `shouldComponentUpdate` 返回 `false`，B 返回 `true`，那么只有 B 更新。
+> 父节点更新时,子节点一定会发生渲染更新,即触发 `componentDidUpdate`, 当 `shouldComponentUpdate` 返回 `true`，这个过程是向叶子节点传递的，比如：父节点返回 `true`，它有两个叶子节点 A 和 B ，那么 A 和 B 会被要求执行 `mount` 或者 `update` 的生命周期，如果 A 的 `shouldComponentUpdate` 返回 `false`，B 返回 `true`，那么只有 B 更新。
 
 不同类组件对比：
 
 ![不同类组件对比](https://github.com/zen0822/interview/blob/master/static/img/2019121203.png)
 
 不同类型的组件直接删除，停止 `diff` 算法。正如 React 官方博客所言：不同类型的 component 是很少存在相似 DOM tree 的机会，因此这种极端因素很难在实现开发过程中造成重大影响的。
+
+#### 当节点处于同一层级时，diff 提供三种节点操作：删除、插入、移动
+
+1. 插入：组件 C 不在集合（A,B）中，需要插入
+
+2. 删除：
+   组件 D 在集合（A,B,D）中，但 D 的节点已经更改，不能复用和更新，所以需要删除 旧的 D ，再创建新的。
+
+   组件 D 之前在 集合（A,B,D）中，但集合变成新的集合（A,B）了，D 就需要被删除。
+
+3. 移动：组件 D 已经在集合（A,B,C,D）里了，且集合更新时，D 没有发生更新，只是位置改变，如新集合（A,D,B,C），D 在第二个，无须像传统 diff，让旧集合的第二个 B 和新集合的第二个 D 比较，并且删除第二个位置的 B，再在第二个位置插入 D，而是 （对同一层级的同组子节点） 添加唯一 key 进行区分，移动即可。
 
 ## Element diff
 
@@ -63,4 +78,5 @@ React 应用是基于组件构建的，对于组件的比较优化侧重于以�
 
 1. `shouldComponentUpdate`；
 2. `PureComponent`；`PureComponent` 的原理是继承了 `Component` 类，自动加载 `shouldComponentUpdate` 函数，当组件更新时，`shouldComponentUpdate` 对 `props` 和 `state` 进行了一层浅比较，如果组件的 `props` 和 `state` 都没有发生改变，`render` 方法就不会触发，省去 `Virtual DOM` 的生成和对比过程，达到提升性能的目的。
-3. `onClick` 或者 `props` 的函数属性绑定的函数不要是匿名函数，因为对象的地址不同 `props` 就不同，会导致触发 `component diff`
+3. `React.momo`: `React.momo` 与 `PureComponent` 原理相同, `React.momo` 在默认情况下，它只会浅比较 props 对象中的复杂对象,同时 `React.momo` 也可以自定义比较函数 `React.memo(MyComponent, areEqual)`,这个自定义的比较函数和 `shouldComponentUpdate()` 对返回结果的处理正好相反，也就是说两次的 `props` 相同的时候返回 `true`，不同则返回 `false`。返回 `true` 会阻止更新，使用上次渲染的结果，而返回 `false` 则重新渲染
+4. `onClick` 或者 `props` 的函数属性绑定的函数不要是匿名函数，因为对象的地址不同 `props` 就不同，会导致触发 `component diff`

@@ -8,6 +8,7 @@
   - [高阶组件](https://github.com/zen0822/interview/wiki/React_高阶组件)
   - [（不）受控组件](https://github.com/zen0822/interview/wiki/React_（不）受控组件)
   - [diff 算法](https://github.com/zen0822/interview/wiki/React_diff-算法)
+  - [useMemo useEffect 区别](https://github.com/zen0822/interview/wiki/React_useMemo-和-useEffect-区别)
 - Vue
   - [MVVM 核心模块解析](https://github.com/zen0822/interview/wiki/Vue_MVVM-核心模块解析)
   - [Vue 设计思想](https://github.com/zen0822/interview/wiki/Vue_Vue-设计思想)

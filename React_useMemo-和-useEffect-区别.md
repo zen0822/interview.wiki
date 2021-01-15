@@ -1,5 +1,7 @@
 # useMemo 和 useEffect 区别
 
+著名问题：Cannot update a component from inside the function body of a different component，[github issue](https://github.com/facebook/react/issues/18178)
+
 ## useEffect
 
 官方[文档](https://links.jianshu.com/go?to=https%3A%2F%2Fzh-hans.reactjs.org%2Fdocs%2Fhooks-overview.html)有说过 当你调用 useEffect 时，就是在告诉 React 在完成对 DOM 的更改后运行你的“副作用”函数

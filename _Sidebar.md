@@ -6,7 +6,7 @@
 - [HTML](https://github.com/zen0822/interview/wiki/HTML)
 - React
   - [高阶组件](https://github.com/zen0822/interview/wiki/React_高阶组件)
-  - [（不）受控组件](https://github.com/zen0822/interview/wiki/React_（不）受控组件)
+  - [受控组件](https://github.com/zen0822/interview/wiki/React_受控组件)
   - [diff 算法](https://github.com/zen0822/interview/wiki/React_diff-算法)
   - [useMemo useEffect 区别](https://github.com/zen0822/interview/wiki/React_useMemo-和-useEffect-区别)
 - Vue
@@ -31,6 +31,7 @@
 - 设计思想
   - [函数式编程](https://github.com/zen0822/interview/wiki/设计思想_函数式编程)
   - [发布订阅模式和观察者模式](https://github.com/zen0822/interview/wiki/设计思想_发布订阅模式和观察者模式)
+  - [反模式](https://github.com/zen0822/interview/wiki/设计思想_反模式)
 - 网络安全
   - 服务端
   - 客户端

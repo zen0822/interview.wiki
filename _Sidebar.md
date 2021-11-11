@@ -9,6 +9,7 @@
   - [受控组件](https://github.com/zen0822/interview/wiki/React_受控组件)
   - [diff 算法](https://github.com/zen0822/interview/wiki/React_diff-算法)
   - [useMemo useEffect 区别](https://github.com/zen0822/interview/wiki/React_useMemo&useEffect)
+  - [派生状态](https://github.com/zen0822/interview/wiki/React_派生状态)
 - Vue
   - [MVVM 核心模块解析](https://github.com/zen0822/interview/wiki/Vue_MVVM-核心模块解析)
   - [Vue 设计思想](https://github.com/zen0822/interview/wiki/Vue_Vue-设计思想)

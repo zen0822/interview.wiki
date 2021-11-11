@@ -30,7 +30,7 @@
 - [数据结构](https://github.com/zen0822/interview/wiki/数据结构)
 - 设计思想
   - [函数式编程](https://github.com/zen0822/interview/wiki/设计思想_函数式编程)
-  - [订阅者模式和观察者模式](https://github.com/zen0822/interview/wiki/设计思想_订阅者模式和观察者模式)
+  - [发布订阅模式和观察者模式](https://github.com/zen0822/interview/wiki/设计思想_发布订阅模式和观察者模式)
 - 网络安全
   - 服务端
   - 客户端

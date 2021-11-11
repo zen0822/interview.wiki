@@ -37,8 +37,8 @@
   - 服务端
   - 客户端
   - [XSS](https://github.com/zen0822/interview/wiki/网络安全_XSS)
-    - [存储型]()
-    - get 和 post 方式
+    - [存储型](https://github.com/zen0822/interview/wiki/网络安全_XSS#存储型)
+    - [反射型](https://github.com/zen0822/interview/wiki/网络安全_XSS#反射型)
   - CSRF
 - 其他
   - 产品交互和设计

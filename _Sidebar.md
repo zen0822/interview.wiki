@@ -39,6 +39,7 @@
   - [XSS](https://github.com/zen0822/interview/wiki/网络安全_XSS)
     - [存储型](https://github.com/zen0822/interview/wiki/网络安全_XSS#存储型)
     - [反射型](https://github.com/zen0822/interview/wiki/网络安全_XSS#反射型)
+    - [DOM 型](https://github.com/zen0822/interview/wiki/网络安全_XSS#DOM-型)
   - CSRF
 - 其他
   - 产品交互和设计

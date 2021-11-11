@@ -28,14 +28,14 @@
   - [深度优先搜索算法](https://github.com/zen0822/interview/wiki/算法_深度优先搜索算法)
   - [广度优先搜索算法](https://github.com/zen0822/interview/wiki/算法_广度优先搜索算法)
 - [数据结构](https://github.com/zen0822/interview/wiki/数据结构)
-- [设计思想](https://github.com/zen0822/interview/wiki/设计思想)
+- 设计思想
   - [函数式编程](https://github.com/zen0822/interview/wiki/设计思想_函数式编程)
-- [网络安全](https://github.com/zen0822/interview/wiki/网络安全)
+- 网络安全
   - 服务端
   - 客户端
   - [XSS](https://github.com/zen0822/interview/wiki/网络安全_XSS)
     - 反射型和存储型
     - get 和 post 方式
   - CSRF
-- [其他](https://github.com/zen0822/interview/wiki/其他)
+- 其他
   - 产品交互和设计

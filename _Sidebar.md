@@ -5,7 +5,7 @@
 - [CSS](https://github.com/zen0822/interview/wiki/CSS)
 - [HTML](https://github.com/zen0822/interview/wiki/HTML)
 - 前端工程化
-  - [Babel](https://github.com/zen0822/interview/wiki/build/babel)
+  - [Babel](https://github.com/zen0822/interview/wiki/build_babel)
 - React
   - [高阶组件](https://github.com/zen0822/interview/wiki/React_高阶组件)
   - [受控组件](https://github.com/zen0822/interview/wiki/React_受控组件)

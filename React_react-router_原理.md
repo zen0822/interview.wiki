@@ -1,5 +1,7 @@
 # React router 浅析
 
+![一张图解析 react router 原理](https://github.com/zen0822/interview/blob/master/static/img/2022030701.webp)
+
 ## 路由地址实现原理
 单页面应用路由实现原理是，切换url，监听url变化，从而渲染不同的页面组件。
 主要的方式有history模式和hash模式。
